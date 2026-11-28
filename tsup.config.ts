@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs';
 import { defineConfig } from 'tsup';
 
-const packageJson = JSON.parse(readFileSync('./package.json', 'utf-8'));
+import packageJson from './package.json' with { type: 'json' };
 
 export default defineConfig({
   clean: true,

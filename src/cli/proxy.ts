@@ -59,11 +59,12 @@ export const createProxyCommand = (): Command => {
         if (options.header) {
           for (const h of options.header) {
             const colonIndex = h.indexOf(':');
-            if (colonIndex > 0) {
-              const key = h.slice(0, Math.max(0, colonIndex)).trim();
-              const value = h.slice(Math.max(0, colonIndex + 1)).trim();
-              headers[key] = value;
+            if (colonIndex <= 0) {
+              continue;
             }
+            const key = h.slice(0, colonIndex).trim();
+            const value = h.slice(colonIndex + 1).trim();
+            headers[key] = value;
           }
         }
 

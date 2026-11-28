@@ -1,8 +1,24 @@
 import typescriptEslint from '@typescript-eslint/eslint-plugin';
-import config from 'ultracite/eslint/core';
+import core from 'ultracite/eslint/core';
 
 export default [
-  ...config,
+  ...core,
+  {
+    rules: {
+      // Preserve the project's existing style policy during the toolchain upgrade.
+      'sonarjs/shorthand-property-grouping': 'off',
+      'unicorn/no-top-level-side-effects': ['error', { checkUnknownCalls: false }],
+      'unicorn/prefer-minimal-ternary': [
+        'error',
+        { checkComputedMemberAccess: false, checkVaryingBase: false },
+      ],
+      'unicorn/prefer-ternary': [
+        'error',
+        'always',
+        { checkComputedMemberAccess: false, checkVaryingBase: false },
+      ],
+    },
+  },
   {
     files: ['**/*.ts', '**/*.tsx'],
     languageOptions: {
@@ -12,6 +28,7 @@ export default [
     },
     rules: {
       ...typescriptEslint.configs['flat/disable-type-checked'].rules,
+      'require-await': 'off',
     },
   },
   {

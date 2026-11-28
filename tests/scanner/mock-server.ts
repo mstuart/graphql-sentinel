@@ -69,7 +69,7 @@ export const createMockGraphQLServer = (
           return;
         }
         // The fixture query processor is defined below the server factory.
-        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
         const result = processQuery(query, options);
         response.writeHead(200, { 'Content-Type': 'application/json' });
         response.end(JSON.stringify(result));
@@ -111,7 +111,7 @@ export const createMockGraphQLServer = (
           }
           const results = parsed.map((item: { query: string }) =>
             // The fixture query processor is defined below the server factory.
-            // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
             processQuery(item.query, options),
           );
           response.writeHead(200, { 'Content-Type': 'application/json' });
@@ -120,7 +120,7 @@ export const createMockGraphQLServer = (
         }
 
         // The fixture query processor is defined below the server factory.
-        // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
         const result = processQuery(parsed.query, options);
         response.writeHead(200, { 'Content-Type': 'application/json' });
         response.end(JSON.stringify(result));
@@ -134,10 +134,7 @@ export const createMockGraphQLServer = (
   return {
     getUrl: () => {
       const addr = server.address();
-      if (addr && typeof addr === 'object') {
-        return `http://localhost:${addr.port}/graphql`;
-      }
-      return '';
+      return addr && typeof addr === 'object' ? `http://localhost:${addr.port}/graphql` : '';
     },
     server,
   };

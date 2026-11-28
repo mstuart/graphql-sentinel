@@ -17,12 +17,10 @@ export const allChecks: SecurityCheck[] = [
   authBypassCheck,
 ];
 
-export const getChecks = (names?: string[]): SecurityCheck[] => {
-  if (!names || names.length === 0) {
-    return allChecks;
-  }
-  return allChecks.filter((check) => names.includes(check.name));
-};
+export const getChecks = (names?: string[]): SecurityCheck[] =>
+  !names || names.length === 0
+    ? allChecks
+    : allChecks.filter((check) => names.includes(check.name));
 
 export { introspectionCheck } from './introspection.js';
 export { batchAttackCheck } from './batch-attack.js';
