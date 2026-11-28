@@ -34,7 +34,7 @@ export const createFieldAuthRule = (config: FieldAuthConfig) =>
           const rule = config.rules[ruleKey];
           if (rule) {
             // The shared authorization helper follows the visitor factory.
-            // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
             checkRule({ config, context, rule, ruleKey });
           } else {
             // Also check wildcard rules: *.fieldName or TypeName.*
@@ -43,7 +43,7 @@ export const createFieldAuthRule = (config: FieldAuthConfig) =>
             const effectiveRule = wildcardField || wildcardType;
             if (effectiveRule) {
               // The shared authorization helper follows the visitor factory.
-              // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
               checkRule({ config, context, rule: effectiveRule, ruleKey });
             }
           }
@@ -95,22 +95,24 @@ const checkRule = ({
     }
   }
 
-  if (rule.permissions && rule.permissions.length > 0) {
-    if (!userContext) {
-      context.reportError(
-        new GraphQLError(
-          `Access denied: field "${ruleKey}" requires one of permissions: ${rule.permissions.join(', ')}.`,
-        ),
-      );
-      return;
-    }
-    const hasPermission = rule.permissions.some((p) => userContext.permissions.includes(p));
-    if (!hasPermission) {
-      context.reportError(
-        new GraphQLError(
-          `Access denied: field "${ruleKey}" requires one of permissions: ${rule.permissions.join(', ')}.`,
-        ),
-      );
-    }
+  if (!rule.permissions || rule.permissions.length === 0) {
+    return;
+  }
+
+  if (!userContext) {
+    context.reportError(
+      new GraphQLError(
+        `Access denied: field "${ruleKey}" requires one of permissions: ${rule.permissions.join(', ')}.`,
+      ),
+    );
+    return;
+  }
+  const hasPermission = rule.permissions.some((p) => userContext.permissions.includes(p));
+  if (!hasPermission) {
+    context.reportError(
+      new GraphQLError(
+        `Access denied: field "${ruleKey}" requires one of permissions: ${rule.permissions.join(', ')}.`,
+      ),
+    );
   }
 };

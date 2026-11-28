@@ -30,6 +30,7 @@ const metaFields = new Map([
 
 export const measureDocument = (
   document: DocumentNode,
+  // eslint-disable-next-line unicorn/prefer-options-parameter -- The schema and cost options serve independent callers.
   schema?: GraphQLSchema,
   { defaultFieldCost = 1, listFieldMultiplier = 10 } = {},
 ): Measurement => {
@@ -65,12 +66,12 @@ export const measureDocument = (
         complexity +=
           defaultFieldCost + child.complexity * (isListType(nullable) ? listFieldMultiplier : 1);
         depth = Math.max(depth, 1 + child.depth);
-        continue;
-      }
-
-      const fragment =
-        selection.kind === Kind.FRAGMENT_SPREAD ? fragments.get(selection.name.value) : selection;
-      if (fragment) {
+      } else {
+        const fragment =
+          selection.kind === Kind.FRAGMENT_SPREAD ? fragments.get(selection.name.value) : selection;
+        if (!fragment) {
+          continue;
+        }
         const name = selection.kind === Kind.FRAGMENT_SPREAD ? selection.name.value : undefined;
         if (name && activeFragments.has(name)) {
           throw new GraphQLError(`Cannot measure cyclic fragment "${name}".`);

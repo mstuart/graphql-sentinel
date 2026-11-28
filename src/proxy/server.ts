@@ -27,8 +27,7 @@ export interface ProxyConfig {
   cors?: boolean;
   /**
   Trust the leftmost X-Forwarded-For address for rate limiting (default false).
-  Enable only when the proxy is behind a trusted reverse proxy that overwrites
-  this header.
+  Enable only when the proxy is behind a trusted reverse proxy that overwrites this header.
   */
   trustProxy?: boolean;
   /**
@@ -170,7 +169,7 @@ export const createProxyServer = (config: ProxyConfig): http.Server => {
       // We don't have a full schema to validate against, so we validate using only
       // the custom rules that don't need schema context (depth, aliases, introspection)
       // The validation helper follows the request handler to keep the handler entry point first.
-      // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
       const validationErrors = validateWithRules(document, shield.validationRules);
 
       if (validationErrors.length > 0) {
@@ -238,11 +237,7 @@ export const createProxyServer = (config: ProxyConfig): http.Server => {
 
       // Forward upstream response headers
       const contentType = upstreamResponse.headers.get('content-type');
-      if (contentType) {
-        response.setHeader('Content-Type', contentType);
-      } else {
-        response.setHeader('Content-Type', 'application/json');
-      }
+      response.setHeader('Content-Type', contentType || 'application/json');
 
       response.writeHead(upstreamResponse.status);
       response.end(upstreamBody);
@@ -291,7 +286,7 @@ const validateWithRules = (
   for (const rule of rules) {
     const visitor = rule(mockContext);
     // The recursive visitor is defined next so its traversal logic stays adjacent.
-    // eslint-disable-next-line @typescript-eslint/no-use-before-define
+
     visitNode(document, visitor);
   }
 
