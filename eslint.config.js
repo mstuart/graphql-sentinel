@@ -4,6 +4,14 @@ import core from 'ultracite/eslint/core';
 export default [
   ...core,
   {
+    // This rule detects empty test files and should only run for tests.
+    files: ['**/*.{ts,tsx,js,mjs,cjs}'],
+    ignores: ['**/*.test.*', '**/*.spec.*', '**/__tests__/**'],
+    rules: {
+      'sonarjs/no-empty-test-file': 'off',
+    },
+  },
+  {
     rules: {
       // Preserve the project's existing style policy during the toolchain upgrade.
       'sonarjs/shorthand-property-grouping': 'off',
