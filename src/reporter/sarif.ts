@@ -36,15 +36,12 @@ export const generateSarifReport = (report: ScanReport): string => {
                 },
               },
             ],
-            message: { text: `${r.title}: ${r.description}` },
+            message: {
+              text: r.remediation
+                ? `${r.title}: ${r.description}\n\nRemediation: ${r.remediation}`
+                : `${r.title}: ${r.description}`,
+            },
             ruleId: r.check,
-            ...(r.remediation && {
-              fixes: [
-                {
-                  description: { text: r.remediation },
-                },
-              ],
-            }),
           })),
         tool: {
           driver: {

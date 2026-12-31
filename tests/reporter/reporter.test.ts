@@ -217,13 +217,13 @@ describe('SARIF Reporter', () => {
     );
   });
 
-  it('should include remediation as fix descriptions', () => {
+  it('preserves advisory remediation as text without proposing an artifact edit', () => {
     const output = generateSarifReport(mockReport);
     const parsed = JSON.parse(output);
     const [run] = parsed.runs;
     const { results } = run;
-    expect(results[0].fixes).toBeDefined();
-    expect(results[0].fixes[0].description.text).toContain('Disable introspection');
+    expect(results[0].fixes).toBeUndefined();
+    expect(results[0].message.text).toContain('Disable introspection');
   });
 
   it('should include security and graphql tags', () => {
